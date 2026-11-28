@@ -32,6 +32,8 @@ p{margin:0}a{color:inherit}
 nav{position:fixed;z-index:10;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;white-space:nowrap;max-width:calc(100vw - 24px)}
 nav b{font:400 20px 'Instrument Serif',serif;font-style:italic;padding:0 14px 0 10px;display:flex;gap:8px;align-items:center}nav b i{width:8px;height:8px;border-radius:50%;background:var(--em);box-shadow:0 0 10px var(--em)}
 nav a{text-decoration:none;font-size:14px;font-weight:500;padding:9px 13px;border-radius:999px;color:var(--mute);transition:color .3s,background .3s}
+.lang{margin-left:4px;min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(62,240,160,.1);color:var(--em2);font:600 13px Inter,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .3s}
+.lang:hover{background:rgba(62,240,160,.2)}.lang:focus-visible{outline:2px solid var(--em);outline-offset:3px}
 nav a:hover,nav a.on{color:var(--ink);background:rgba(160,255,210,.08)}
 nav a:focus-visible,.btn:focus-visible,.walker:focus-visible{outline:2px solid var(--em);outline-offset:3px}
 /* scroll scenes */
@@ -165,10 +167,10 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
 <body>
 <canvas id="aurora" aria-hidden="true"></canvas>
 
-<nav class="gl" aria-label="Sections"><b><i></i>Hana</b><a href="#f1">Work</a><a href="#journey">Journey</a><a href="#tools">Toolkit</a><a href="#contact">Contact</a></nav>
+<nav class="gl" aria-label="Sections"><b><i></i>Hana</b><a href="#f1" data-fr="Projets">Work</a><a href="#journey" data-fr="Parcours">Journey</a><a href="#tools" data-fr="Outils">Toolkit</a><a href="#contact">Contact</a><button class="lang" id="langBtn" type="button" aria-label="Lire en français">FR</button></nav>
 
 <main>
-  <section class="scn" id="hero" data-say="Hi! I'm Hana's mini me. Just scroll, I'll show you around.">
+  <section class="scn" id="hero" data-say-fr="Bonjour ! Je suis la mini Hana. Faites défiler, je vous fais visiter." data-say="Hi! I'm Hana's mini me. Just scroll, I'll show you around.">
     <div class="stick"><div class="wrap" id="heroIn">
       <p class="k">Data and Economics, CY Cergy Paris Université</p>
       <h1 class="glow" style="margin-top:18px">Hi, I'm <em>Hana.</em></h1>
@@ -177,78 +179,78 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
     </div></div>
   </section>
 
-  <section class="scn story" id="f1" data-say="This one's her favourite!">
+  <section class="scn story" id="f1" data-say-fr="C&#x27;est son projet préféré !" data-say="This one's her favourite!">
     <div class="stick"><div class="wrap split">
       <div>
         <div class="prog"><i><b></b></i><i><b></b></i></div>
         <div class="steps">
-          <div class="step"><span class="k">Project 1, Python</span><h2 class="glow">Does F1 racing <em>pollute the air?</em></h2><p>Air quality around three US circuits, matched to every race weekend since 2012.</p></div>
-          <div class="step"><span class="k">What I found</span><p class="big">Carbon monoxide <em>rises significantly</em> during race weekends.</p><a class="btn" href="https://github.com/HanaFatteh/f1-air-quality">View on GitHub</a></div>
+          <div class="step"><span class="k" data-fr="Projet 1, Python">Project 1, Python</span><h2 class="glow" data-fr="La F1 &lt;em&gt;pollue l&#x27;air ?&lt;/em&gt;">Does F1 racing <em>pollute the air?</em></h2><p data-fr="La qualité de l&#x27;air autour de trois circuits américains, croisée avec chaque Grand Prix depuis 2012.">Air quality around three US circuits, matched to every race weekend since 2012.</p></div>
+          <div class="step"><span class="k" data-fr="Résultat">What I found</span><p class="big" data-fr="Le monoxyde de carbone &lt;em&gt;augmente significativement&lt;/em&gt; pendant les Grands Prix.">Carbon monoxide <em>rises significantly</em> during race weekends.</p><a class="btn" href="https://github.com/HanaFatteh/f1-air-quality" data-fr="Voir sur GitHub">View on GitHub</a></div>
         </div>
       </div>
       <div>
         <div class="stage3d"><div class="iso" id="iso"></div></div>
-        <div class="legend" style="margin:0 auto"><span>Before</span><span>Race weekend</span><span>After</span></div>
-        <p class="note" style="text-align:center;margin-top:6px">Schematic, not real values</p>
+        <div class="legend" style="margin:0 auto"><span data-fr="Avant">Before</span><span data-fr="Grand Prix">Race weekend</span><span data-fr="Après">After</span></div>
+        <p class="note" style="text-align:center;margin-top:6px" data-fr="Schéma, valeurs non réelles">Schematic, not real values</p>
       </div>
     </div></div>
   </section>
 
-  <section class="scn story" id="dash" data-say="Built on her own SQL database!">
+  <section class="scn story" id="dash" data-say-fr="Construit sur sa propre base de données SQL !" data-say="Built on her own SQL database!">
     <div class="stick"><div class="wrap dgrid">
       <div>
         <div class="prog"><i><b></b></i><i><b></b></i></div>
         <div class="steps">
-          <div class="step"><span class="k">Project 2, SQL and Power BI</span><h2 class="glow">What does it take to <em>win in F1?</em></h2><p>A Power BI dashboard on my own SQL database of 503 races, 2000 to 2025.</p></div>
-          <div class="step"><span class="k">What I found</span><span class="stat">51.5%</span><p class="big">of races were won <em>from pole position.</em></p></div>
+          <div class="step"><span class="k" data-fr="Projet 2, SQL et Power BI">Project 2, SQL and Power BI</span><h2 class="glow" data-fr="Comment &lt;em&gt;gagner en F1 ?&lt;/em&gt;">What does it take to <em>win in F1?</em></h2><p data-fr="Un tableau de bord Power BI sur ma propre base SQL de 503 courses, de 2000 à 2025.">A Power BI dashboard on my own SQL database of 503 races, 2000 to 2025.</p></div>
+          <div class="step"><span class="k" data-fr="Résultat">What I found</span><span class="stat" data-fr="51,5 %">51.5%</span><p class="big" data-fr="des courses ont été gagnées &lt;em&gt;depuis la pole position.&lt;/em&gt;">of races were won <em>from pole position.</em></p></div>
         </div>
       </div>
       <div class="persp"><div class="board gl" id="board">
-        <div class="panel"><h4>Constructors, total points</h4><div id="pTeams"></div></div>
-        <div class="panel"><h4>Wins by driver</h4><div id="pDrivers"></div></div>
-        <div class="panel wide" id="pGridP"><h4>Win rate by starting position</h4><div class="cols" id="pGrid"></div></div>
+        <div class="panel"><h4 data-fr="Constructeurs, total des points">Constructors, total points</h4><div id="pTeams"></div></div>
+        <div class="panel"><h4 data-fr="Victoires par pilote">Wins by driver</h4><div id="pDrivers"></div></div>
+        <div class="panel wide" id="pGridP"><h4 data-fr="Taux de victoire selon la position de départ">Win rate by starting position</h4><div class="cols" id="pGrid"></div></div>
       </div>
-      <p class="note" style="margin-top:12px;text-align:center">Seasons 2000 to 2025, Jolpica F1 API</p></div>
+      <p class="note" style="margin-top:12px;text-align:center" data-fr="Saisons 2000 à 2025, API Jolpica F1">Seasons 2000 to 2025, Jolpica F1 API</p></div>
     </div></div>
   </section>
 
-  <section class="scn story" id="seg" data-say="Plot twist incoming...">
+  <section class="scn story" id="seg" data-say-fr="Attention, rebondissement..." data-say="Plot twist incoming...">
     <div class="stick"><div class="wrap split">
       <div>
         <div class="prog"><i><b></b></i><i><b></b></i></div>
         <div class="steps">
-          <div class="step"><span class="k">Project 3, Python and INSEE data</span><h2 class="glow">Are larger cities <em>more segregated?</em></h2><p>Where managers and manual workers live, across 638 French urban areas.</p></div>
-          <div class="step"><span class="k">What I found</span><p class="big">Not really. Big cities <em>look</em> more segregated because they are split into <em>more municipalities.</em></p><p>Account for that, and the link disappears.</p><a class="btn" href="https://github.com/HanaFatteh/city-size-segregation">View on GitHub</a></div>
+          <div class="step"><span class="k" data-fr="Projet 3, Python et données INSEE">Project 3, Python and INSEE data</span><h2 class="glow" data-fr="Plus de ségrégation &lt;em&gt;dans les grandes villes ?&lt;/em&gt;">Are larger cities <em>more segregated?</em></h2><p data-fr="Où vivent cadres et ouvriers, dans 638 aires urbaines françaises.">Where managers and manual workers live, across 638 French urban areas.</p></div>
+          <div class="step"><span class="k" data-fr="Résultat">What I found</span><p class="big" data-fr="Pas vraiment. Les grandes villes &lt;em&gt;semblent&lt;/em&gt; plus ségréguées parce qu&#x27;elles sont découpées en &lt;em&gt;plus de communes.&lt;/em&gt;">Not really. Big cities <em>look</em> more segregated because they are split into <em>more municipalities.</em></p><p data-fr="Une fois ce biais pris en compte, le lien disparaît.">Account for that, and the link disappears.</p><a class="btn" href="https://github.com/HanaFatteh/city-size-segregation" data-fr="Voir sur GitHub">View on GitHub</a></div>
         </div>
       </div>
       <div class="mapwrap">
         <div class="map gl" id="map"></div>
-        <div class="legend" style="margin:14px auto 0"><span><i class="dot a"></i>Managers</span><span id="mapLbl">4 municipalities</span><span><i class="dot b"></i>Manual workers</span></div>
-        <p class="note" style="text-align:center;margin-top:6px">Same people, cut into more pieces. Schematic.</p>
+        <div class="legend" style="margin:14px auto 0"><span data-fr="&lt;i class=&quot;dot a&quot;&gt;&lt;/i&gt;Cadres"><i class="dot a"></i>Managers</span><span id="mapLbl">4 municipalities</span><span data-fr="&lt;i class=&quot;dot b&quot;&gt;&lt;/i&gt;Ouvriers"><i class="dot b"></i>Manual workers</span></div>
+        <p class="note" style="text-align:center;margin-top:6px" data-fr="Les mêmes personnes, découpées en plus de morceaux. Schéma.">Same people, cut into more pieces. Schematic.</p>
       </div>
     </div></div>
   </section>
 
-  <section class="scn" id="journey" data-say="Studies first, then internships. Keep scrolling sideways!">
+  <section class="scn" id="journey" data-say-fr="D&#x27;abord les études, puis les stages. Continuez à défiler !" data-say="Studies first, then internships. Keep scrolling sideways!">
     <div class="stick">
-      <div class="wrap"><span class="k">Journey</span><h2 class="glow" style="margin-top:10px">From business numbers <em>to data.</em></h2></div>
+      <div class="wrap"><span class="k" data-fr="Parcours">Journey</span><h2 class="glow" style="margin-top:10px" data-fr="Des chiffres de gestion &lt;em&gt;à la data.&lt;/em&gt;">From business numbers <em>to data.</em></h2></div>
       <div class="track" id="track">
-        <div class="jc chap"><span class="k">Chapter 1</span><h2><em>Education</em></h2></div>
-        <div class="jc gl"><time>2022 to 2025</time><h3>Licence in Management</h3><p>ENCG Agadir.</p></div>
-        <div class="jc gl"><time>2025 to 2026</time><h3>M1 Data and Economics</h3><p>CY Cergy Paris Université, taught in English.</p></div>
-        <div class="jc gl"><time>2026 to 2027</time><h3>M2 Data and Economics</h3><p>CY Cergy Paris Université, taught in English.</p></div>
-        <div class="jc chap int2"><span class="k">Chapter 2</span><h2><em>Internships</em></h2></div>
-        <div class="jc gl int"><time>Earlier</time><h3>Accounting intern</h3><p>Accounting firm, Agadir.</p></div>
-        <div class="jc gl int"><time>2025</time><h3>Management Control and Data Analysis</h3><p>SRM SM, Agadir. Financial data, in English.</p></div>
+        <div class="jc chap"><span class="k" data-fr="Chapitre 1">Chapter 1</span><h2 data-fr="&lt;em&gt;Formation&lt;/em&gt;"><em>Education</em></h2></div>
+        <div class="jc gl"><time data-fr="2022 à 2025">2022 to 2025</time><h3 data-fr="Licence en Gestion">Licence in Management</h3><p>ENCG Agadir.</p></div>
+        <div class="jc gl"><time data-fr="2025 à 2026">2025 to 2026</time><h3>M1 Data and Economics</h3><p data-fr="CY Cergy Paris Université, enseigné en anglais.">CY Cergy Paris Université, taught in English.</p></div>
+        <div class="jc gl"><time data-fr="2026 à 2027">2026 to 2027</time><h3>M2 Data and Economics</h3><p data-fr="CY Cergy Paris Université, enseigné en anglais.">CY Cergy Paris Université, taught in English.</p></div>
+        <div class="jc chap int2"><span class="k" data-fr="Chapitre 2">Chapter 2</span><h2 data-fr="&lt;em&gt;Stages&lt;/em&gt;"><em>Internships</em></h2></div>
+        <div class="jc gl int"><time data-fr="Avant">Earlier</time><h3 data-fr="Stagiaire en comptabilité">Accounting intern</h3><p data-fr="Cabinet comptable, Agadir.">Accounting firm, Agadir.</p></div>
+        <div class="jc gl int"><time>2025</time><h3 data-fr="Contrôle de gestion et analyse de données">Management Control and Data Analysis</h3><p data-fr="SRM SM, Agadir. Données financières, en anglais.">SRM SM, Agadir. Financial data, in English.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="scn" id="tools" data-say="Her toolkit, lighting up one word at a time.">
-    <div class="stick"><div class="wrap"><span class="k">Toolkit</span><p class="reveal" id="reveal" style="margin-top:16px">I work with *Python, *pandas, *SQL and *Power BI, collect data through *APIs, share it on *GitHub, and I'm learning *machine learning this year.</p></div></div>
+  <section class="scn" id="tools" data-say-fr="Ses outils, qui s&#x27;allument mot par mot." data-say="Her toolkit, lighting up one word at a time.">
+    <div class="stick"><div class="wrap"><span class="k" data-fr="Outils">Toolkit</span><p class="reveal" id="reveal" style="margin-top:16px" data-fr="Je travaille avec *Python, *pandas, *SQL et *Power *BI, je collecte des données via des *API, je les partage sur *GitHub et j&#x27;apprends le *machine *learning cette année.">I work with *Python, *pandas, *SQL and *Power *BI, collect data through *APIs, share it on *GitHub, and I'm learning *machine *learning this year.</p></div></div>
   </section>
 
-  <section class="scn" id="contact" data-say="She's free for an internship from January 2027!">
+  <section class="scn" id="contact" data-say-fr="Elle est disponible pour un stage dès janvier 2027 !" data-say="She's free for an internship from January 2027!">
     <div class="stick"><div class="wrap" id="contactIn">
       <span class="k">Available from January 2027</span>
       <h2 class="glow" style="font-size:clamp(44px,7vw,96px)">Let's <em>work together.</em></h2>
@@ -257,7 +259,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
     </div></div>
   </section>
 </main>
-<footer>Designed by Hana Fatteh</footer>
+<footer data-fr="Conçu par Hana Fatteh">Designed by Hana Fatteh</footer>
 
 <button class="walker" id="walker" aria-label="Hana's mini me"><span class="fig"><span class="lean" id="lean"><span class="rig"><img src="img/hana2.webp" alt=""><svg class="face" viewBox="0 0 253 609" aria-hidden="true"><g class="blush"><ellipse cx="80" cy="163" rx="13" ry="7" fill="#ff8f9a"/><ellipse cx="153" cy="149" rx="13" ry="7" fill="#ff8f9a"/></g><g class="shut"><g transform="rotate(-11.6 78 140)"><ellipse cx="78" cy="140" rx="22" ry="20" fill="#fee6ce"/><path d="M63 139 Q78 149 93 139" stroke="#3b2620" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M63 139 l-4 -3" stroke="#3b2620" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(-11.6 146 126)"><ellipse cx="146" cy="126" rx="22" ry="20" fill="#fee6ce"/><path d="M131 125 Q146 135 161 125" stroke="#3b2620" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M131 125 l-4 -3" stroke="#3b2620" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="joy"><g transform="rotate(-11.6 78 140)"><ellipse cx="78" cy="140" rx="22" ry="20" fill="#fee6ce"/><path d="M64 146 Q78 130 92 146" stroke="#3b2620" stroke-width="3.6" fill="none" stroke-linecap="round"/></g><g transform="rotate(-11.6 146 126)"><ellipse cx="146" cy="126" rx="22" ry="20" fill="#fee6ce"/><path d="M132 132 Q146 116 160 132" stroke="#3b2620" stroke-width="3.6" fill="none" stroke-linecap="round"/></g></g></svg></span></span></span></button>
 <div class="car" id="car" aria-hidden="true"><i class="trail"></i><i class="trail t2"></i><i class="trail t3"></i>
@@ -270,6 +272,10 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
 {
 const $=id=>document.getElementById(id),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- language: English by default, French with the FR button or ?lang=fr ---------- */
+let lang='en';try{const q=new URLSearchParams(location.search).get('lang');lang=q==='fr'||q==='en'?q:(localStorage.getItem('hanaLang')||'en')}catch(e){}
+const L=(en,fr)=>lang==='fr'?fr:en;
+const fmtN=(n,d=1)=>n.toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:d});
 let mx=0,my=0,tx=0,ty=0,scrollP=0;
 
 /* ---------- aurora (WebGL) ---------- */
@@ -319,10 +325,11 @@ const bars=[...document.querySelectorAll('.bar')];
 const TEAMS=[['Ferrari',8191.5],['Red Bull',8083],['Mercedes',8015.5],['McLaren',5520],['Williams',1769.5],['Renault',1465]];
 const DRIVERS=[['Hamilton',105],['Verstappen',71],['Schumacher',56],['Vettel',53],['Alonso',32],['Rosberg',23]];
 const GRID=[51.5,24.1,10.5,4.8,2.0,2.2,1.4,0.6,0.2,1.0];
-const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
-$('pTeams').innerHTML=TEAMS.map(([n,v])=>`<div class="hrow"><span>${n}</span><span class="t"><i data-w="${(v/TEAMS[0][1]*100).toFixed(1)}"></i></span><span class="n">${fmt(v)}</span></div>`).join('');
+function drawCharts(){
+$('pTeams').innerHTML=TEAMS.map(([n,v])=>`<div class="hrow"><span>${n}</span><span class="t"><i data-w="${(v/TEAMS[0][1]*100).toFixed(1)}"></i></span><span class="n">${fmtN(v)}</span></div>`).join('');
 $('pDrivers').innerHTML=DRIVERS.map(([n,v])=>`<div class="hrow v"><span>${n}</span><span class="t"><i data-w="${(v/DRIVERS[0][1]*100).toFixed(1)}"></i></span><span class="n">${v}</span></div>`).join('');
-$('pGrid').innerHTML=GRID.map((v,i)=>`<div><small>${v}%</small><i data-h="${(v/GRID[0]*100).toFixed(1)}"></i><span>P${i+1}</span></div>`).join('');
+$('pGrid').innerHTML=GRID.map((v,i)=>`<div><small>${fmtN(v)} %</small><i data-h="${(v/GRID[0]*100).toFixed(1)}"></i><span>P${i+1}</span></div>`).join('');}
+drawCharts();
 
 /* ---------- segregation map (schematic of the municipality effect) ---------- */
 let sd=11;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -334,8 +341,9 @@ const fine=$('map').querySelector('.fine'),coarse=$('map').querySelector('.coars
 
 
 /* ---------- toolkit words ---------- */
-const rv=$('reveal');rv.innerHTML=rv.textContent.split(' ').map(w=>w.startsWith('*')?`<span class="em">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ');
-const words=[...rv.querySelectorAll('span')];
+const rv=$('reveal'),rvSrc={en:rv.textContent,fr:rv.dataset.fr};let words=[];
+function buildReveal(){rv.innerHTML=rvSrc[lang].split(' ').map(w=>w.startsWith('*')?`<span class="em">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ');words=[...rv.querySelectorAll('span')]}
+buildReveal();
 
 /* ---------- scroll story ---------- */
 const sec=id=>$(id),prog=el=>{const r=el.getBoundingClientRect(),len=el.offsetHeight-innerHeight;return clamp(-r.top/len)};
@@ -360,7 +368,7 @@ const render=()=>{
  document.querySelectorAll('#pTeams i,#pDrivers i').forEach(i=>i.style.width=(fill?i.dataset.w:0)+'%');
  document.querySelectorAll('#pGrid i').forEach(i=>i.style.height=(fill?i.dataset.h:0)+'%');
  /* segregation */
- const two=st.seg.i===1;fine.style.opacity=two?1:0;coarse.style.opacity=two?0:1;$('mapLbl').textContent=two?'36 municipalities':'4 municipalities';
+ const two=st.seg.i===1;fine.style.opacity=two?1:0;coarse.style.opacity=two?0:1;$('mapLbl').textContent=two?L('36 municipalities','36 communes'):L('4 municipalities','4 communes');
  $('map').style.setProperty('--ry',(-10+mx*10)+'deg');$('map').style.setProperty('--rx',(18-my*8)+'deg');
  /* F1 car: drives across while the two F1 projects are on screen */
  driveCar();
@@ -411,25 +419,37 @@ addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;if(dy){walke
 /* the bubble only speaks when scrolling stops, then hides after a few seconds so it never sits over the content */
 let hideT=0,queued='',lastSaid='';const show=t=>{clearTimeout(hideT);bub.textContent=t;bub.classList.remove('pop');hideT=setTimeout(()=>bub.classList.add('pop'),3500)};
 const talk=t=>{if(t===lastSaid)return;lastSaid=t;queued=t};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)talk(e.target.dataset.say)}),{rootMargin:'-49% 0px -49% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)talk(L(e.target.dataset.say,e.target.dataset.sayFr))}),{rootMargin:'-49% 0px -49% 0px'});
 document.querySelectorAll('.scn').forEach(s=>io.observe(s));
-const tips=['No clicking needed, just keep scrolling.','She is free for an internship from January 2027!','Fun fact: pole position won more than half of all races since 2000.','Bigger cities are cut into more pieces. Sneaky, right?','Did you see the car on the right? It drives as fast as you scroll.','Those lights? The aurora borealis, just for you.'];let ti=0;
+const TIPS={en:['No clicking needed, just keep scrolling.','She is free for an internship from January 2027!','Fun fact: pole position won more than half of all races since 2000.','Bigger cities are cut into more pieces. Sneaky, right?','Did you see the car on the right? It drives as fast as you scroll.','Those lights? The aurora borealis, just for you.'],
+fr:['Pas besoin de cliquer, faites simplement défiler.','Elle est disponible pour un stage dès janvier 2027 !','Anecdote : la pole position a gagné plus de la moitié des courses depuis 2000.','Les grandes villes sont découpées en plus de morceaux. Malin, non ?','Vous avez vu la voiture à droite ? Elle roule au rythme de votre défilement.','Ces lumières ? Une aurore boréale, rien que pour vous.']};let ti=0;
 /* clicks: one gives a tip, a quick burst makes her spin */
 /* blinking, leaning toward the cursor, happy face on click */
 const blinkLoop=()=>{if(!walker.classList.contains('sleep')&&!walker.classList.contains('happy')){walker.classList.add('blink');setTimeout(()=>walker.classList.remove('blink'),130)}setTimeout(blinkLoop,2200+Math.random()*3200)};if(!reduce)setTimeout(blinkLoop,1500);
 addEventListener('pointermove',e=>{if(walker.classList.contains('sleep'))return;const r=walker.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/innerWidth;$('lean').style.transform=`rotate(${Math.max(-5,Math.min(5,dx*9)).toFixed(2)}deg)`});
 let happyT=0;function happy(ms=1400){walker.classList.add('happy');clearTimeout(happyT);happyT=setTimeout(()=>walker.classList.remove('happy'),ms)}
 let clicks=[];const anim=c=>{walker.classList.remove('hop','spin','party');void walker.offsetWidth;walker.classList.add(c);setTimeout(()=>walker.classList.remove(c),c==='party'?2100:950)};
-function party(){anim('party');happy(2200);setTimeout(()=>show('We made it! Thanks for exploring with me.'),300)}
+function party(){anim('party');happy(2200);setTimeout(()=>show(L('We made it! Thanks for exploring with me.','On y est ! Merci pour la visite.')),300)}
 walker.addEventListener('click',e=>{e.stopPropagation();wake();const now=Date.now();clicks=clicks.filter(t=>now-t<1300);clicks.push(now);
- if(clicks.length>=6){show('Okay okay, I\'m getting dizzy!');anim('spin');clicks=[]}
- else if(clicks.length===3){show('Hey, that tickles!');anim('spin')}
- else if(clicks.length===1){show(tips[ti++%tips.length]);anim('hop');happy()}});
+ if(clicks.length>=6){show(L('Okay okay, I\'m getting dizzy!','Stop, j\'ai le tournis !'));anim('spin');clicks=[]}
+ else if(clicks.length===3){show(L('Hey, that tickles!','Hé, ça chatouille !'));anim('spin')}
+ else if(clicks.length===1){show(TIPS[lang][ti++%TIPS[lang].length]);anim('hop');happy()}});
 /* she dozes off when nobody moves for a while */
 let idleT=0;const zz=document.querySelector('.zz');
-function wake(){if(walker.classList.contains('sleep')){walker.classList.remove('sleep');show('Oh! I\'m awake, I\'m awake!')}clearTimeout(idleT);idleT=setTimeout(()=>{walker.classList.add('sleep');bub.classList.add('pop')},14000)}
+function wake(){if(walker.classList.contains('sleep')){walker.classList.remove('sleep');show(L('Oh! I\'m awake, I\'m awake!','Oh ! Je suis réveillée !'))}clearTimeout(idleT);idleT=setTimeout(()=>{walker.classList.add('sleep');bub.classList.add('pop')},14000)}
 ['scroll','pointermove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
-bub.classList.add('pop');setTimeout(()=>show($('hero').dataset.say),900);lastSaid=$('hero').dataset.say;
+bub.classList.add('pop');const heroSay=()=>L($('hero').dataset.say,$('hero').dataset.sayFr);setTimeout(()=>show(heroSay()),900);lastSaid=heroSay();
+/* ---------- apply the language to the whole page ---------- */
+const trEls=[...document.querySelectorAll('[data-fr]')];trEls.forEach(el=>el.dataset.en=el.innerHTML);
+function applyLang(){document.documentElement.lang=lang;document.title=L('Hana, Data Portfolio','Hana, Portfolio Data');
+ trEls.forEach(el=>{if(el!==rv)el.innerHTML=lang==='fr'?el.dataset.fr:el.dataset.en});
+ buildReveal();drawCharts();
+ const b=$('langBtn');b.textContent=L('FR','EN');b.setAttribute('aria-label',L('Lire en français','Read in English'));
+ $('walker').setAttribute('aria-label',L("Hana's mini me",'La mini Hana'));
+ try{localStorage.setItem('hanaLang',lang)}catch(e){}
+ try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch(e){}}
+$('langBtn').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';applyLang();lastSaid='';show(L('Switching to English!','On passe au français{NB}!'.replace('{NB}','\u00a0')))});
+applyLang();
 }
 </script>
 </body>
