@@ -134,25 +134,25 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 #contact .cta .btn{align-self:auto}
 /* persona */
-:root{--wh:clamp(120px,21vh,180px)}
+:root{--wh:clamp(140px,22vh,190px)}
 .walker{position:fixed;z-index:6;left:14px;bottom:10px;height:var(--wh);border:0;background:none;padding:0;cursor:pointer}
-.rig{position:relative;display:block;height:100%;aspect-ratio:253/609;transform-origin:50% 100%;transition:transform .5s var(--ease)}
-.rig>img,.rig>svg.face{position:absolute;inset:0;width:100%;height:100%;display:block}
-.rig img{filter:drop-shadow(0 0 18px rgba(62,240,160,.22)) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.rig{position:relative;display:block;height:100%;aspect-ratio:387/554;transform-origin:50% 100%;transition:transform .5s var(--ease);-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.rig>img,.rig>svg.face{position:absolute;left:0;width:100%;display:block}
+.rig img{top:0;height:100%}
+.rig svg.face{top:0;height:100%}
 .lean{display:block;height:100%;transform-origin:50% 100%;transition:transform .6s var(--ease)}
 .rig .shut,.rig .joy{opacity:0}
 .walker.blink .shut,.walker.sleep .shut{opacity:1}
 .walker.happy .joy{opacity:1}.walker.happy .shut{opacity:0}
-.rig .blush{opacity:0;transition:opacity .4s}.walker.happy .blush{opacity:.7}
 .walker .fig{display:block;height:100%;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.012,1.022)}}
 @keyframes float{50%{transform:translateY(-8px)}}
 .walk .fig{animation:step .42s ease-in-out infinite alternate}@keyframes step{from{transform:rotate(-2.5deg)}to{transform:translateY(-7px) rotate(2.5deg)}}
 .walker.left .rig{transform:scaleX(-1)}
 .walker.hop .fig{animation:hop .6s var(--ease)}@keyframes hop{40%{transform:translateY(-26px) rotate(-4deg)}}
-.bub{position:fixed;z-index:6;left:calc(16px + var(--wh)*.46);bottom:calc(10px + var(--wh)*.62);max-width:230px;padding:10px 14px;border-radius:16px 16px 16px 4px;background:rgba(6,20,15,.82);font-size:14px;line-height:1.4;font-weight:500;transition:opacity .3s,transform .4s var(--ease)}
-.walker.sleep .fig{animation:none;transform:rotate(-8deg) translateY(4px);filter:saturate(.6) brightness(.8);transition:transform .8s var(--ease),filter .8s}
-.zz{position:fixed;z-index:6;left:calc(14px + var(--wh)*.42);bottom:calc(10px + var(--wh)*.92);pointer-events:none;font:italic 400 22px 'Instrument Serif',serif;color:var(--em2);opacity:0}
+.bub{position:fixed;z-index:6;left:calc(18px + var(--wh)*.72);bottom:calc(10px + var(--wh)*.45);max-width:230px;padding:10px 14px;border-radius:16px 16px 16px 4px;background:rgba(6,20,15,.82);font-size:14px;line-height:1.4;font-weight:500;transition:opacity .3s,transform .4s var(--ease)}
+.walker.sleep .fig{animation:none;transform:rotate(-3deg) translateY(3px);filter:saturate(.6) brightness(.8);transition:transform .8s var(--ease),filter .8s}
+.zz{position:fixed;z-index:6;left:calc(14px + var(--wh)*.7);bottom:calc(10px + var(--wh)*1.02);pointer-events:none;font:italic 400 22px 'Instrument Serif',serif;color:var(--em2);opacity:0}
 .walker.sleep~.zz{opacity:1}.zz i{position:absolute;font-style:normal;animation:zz 2.4s ease-in infinite;opacity:0}.zz i:nth-child(2){animation-delay:.8s;left:12px;font-size:.8em}.zz i:nth-child(3){animation-delay:1.6s;left:22px;font-size:.6em}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(18px,-46px)}}
 .walker.spin .fig{animation:spin .9s var(--ease)}@keyframes spin{to{transform:rotate(360deg)}}
@@ -236,12 +236,12 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
       <div class="wrap"><span class="k" data-fr="Parcours">Journey</span><h2 class="glow" style="margin-top:10px" data-fr="Des chiffres de gestion &lt;em&gt;à la data.&lt;/em&gt;">From business numbers <em>to data.</em></h2></div>
       <div class="track" id="track">
         <div class="jc chap"><span class="k" data-fr="Chapitre 1">Chapter 1</span><h2 data-fr="&lt;em&gt;Formation&lt;/em&gt;"><em>Education</em></h2></div>
-        <div class="jc gl"><time data-fr="2022 à 2025">2022 to 2025</time><h3 data-fr="Licence en Gestion">Licence in Management</h3><p>ENCG Agadir.</p></div>
+        <div class="jc gl"><time data-fr="2022 à 2025">2022 to 2025</time><h3 data-fr="Licence en Gestion">Licence in Management</h3><p data-fr="ENCG, Agadir, Maroc.">ENCG, Agadir, Morocco.</p></div>
         <div class="jc gl"><time data-fr="2025 à 2026">2025 to 2026</time><h3>M1 Data and Economics</h3><p data-fr="CY Cergy Paris Université, enseigné en anglais.">CY Cergy Paris Université, taught in English.</p></div>
         <div class="jc gl"><time data-fr="2026 à 2027">2026 to 2027</time><h3>M2 Data and Economics</h3><p data-fr="CY Cergy Paris Université, enseigné en anglais.">CY Cergy Paris Université, taught in English.</p></div>
         <div class="jc chap int2"><span class="k" data-fr="Chapitre 2">Chapter 2</span><h2 data-fr="&lt;em&gt;Stages&lt;/em&gt;"><em>Internships</em></h2></div>
-        <div class="jc gl int"><time data-fr="Avant">Earlier</time><h3 data-fr="Stagiaire en comptabilité">Accounting intern</h3><p data-fr="Cabinet comptable, Agadir.">Accounting firm, Agadir.</p></div>
-        <div class="jc gl int"><time>2025</time><h3 data-fr="Contrôle de gestion et analyse de données">Management Control and Data Analysis</h3><p data-fr="SRM SM, Agadir. Données financières, en anglais.">SRM SM, Agadir. Financial data, in English.</p></div>
+        <div class="jc gl int"><time data-fr="Juin à juillet 2024">June to July 2024</time><h3 data-fr="Business Analyst, Data et Process">Business Analyst, Data and Process</h3><p data-fr="AL INBIAAT Consulting, Agadir, Maroc. Analyse des processus et qualité des données, en anglais avec les clients.">AL INBIAAT Consulting, Agadir, Morocco. Process analysis and data quality, in English with clients.</p></div>
+        <div class="jc gl int"><time data-fr="Juin à août 2025">June to August 2025</time><h3 data-fr="Data Analyst, Direction des Systèmes d&#x27;Information">Data Analyst, IT Department</h3><p data-fr="SRM Souss Massa, Agadir, Maroc. Nettoyage de données sous Python, reporting automatisé et tableaux de bord Excel.">SRM Souss Massa, Agadir, Morocco. Data cleaning in Python, automated reporting and Excel dashboards.</p></div>
       </div>
     </div>
   </section>
@@ -261,7 +261,7 @@ footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size
 </main>
 <footer data-fr="Conçu par Hana Fatteh">Designed by Hana Fatteh</footer>
 
-<button class="walker" id="walker" aria-label="Hana's mini me"><span class="fig"><span class="lean" id="lean"><span class="rig"><img src="img/hana2.webp" alt=""><svg class="face" viewBox="0 0 253 609" aria-hidden="true"><g class="blush"><ellipse cx="80" cy="163" rx="13" ry="7" fill="#ff8f9a"/><ellipse cx="153" cy="149" rx="13" ry="7" fill="#ff8f9a"/></g><g class="shut"><g transform="rotate(-11.6 78 140)"><ellipse cx="78" cy="140" rx="22" ry="20" fill="#fee6ce"/><path d="M63 139 Q78 149 93 139" stroke="#3b2620" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M63 139 l-4 -3" stroke="#3b2620" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(-11.6 146 126)"><ellipse cx="146" cy="126" rx="22" ry="20" fill="#fee6ce"/><path d="M131 125 Q146 135 161 125" stroke="#3b2620" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M131 125 l-4 -3" stroke="#3b2620" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="joy"><g transform="rotate(-11.6 78 140)"><ellipse cx="78" cy="140" rx="22" ry="20" fill="#fee6ce"/><path d="M64 146 Q78 130 92 146" stroke="#3b2620" stroke-width="3.6" fill="none" stroke-linecap="round"/></g><g transform="rotate(-11.6 146 126)"><ellipse cx="146" cy="126" rx="22" ry="20" fill="#fee6ce"/><path d="M132 132 Q146 116 160 132" stroke="#3b2620" stroke-width="3.6" fill="none" stroke-linecap="round"/></g></g></svg></span></span></span></button>
+<button class="walker" id="walker" aria-label="Hana's mini me"><span class="fig"><span class="lean" id="lean"><span class="rig"><img src="img/avatar.webp" alt=""><svg class="face" viewBox="0 0 387 554" aria-hidden="true"><defs><filter id="sf"><feGaussianBlur stdDeviation="1.2"/></filter></defs><g class="shut"><g transform="rotate(-12 147 157)"><ellipse cx="147" cy="157" rx="23" ry="18" fill="#e6a07e" filter="url(#sf)"/><path d="M127 159 Q147 170.5 167 159" stroke="#2a1510" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M167 159 l5 -2" stroke="#2a1510" stroke-width="2.4" stroke-linecap="round"/></g><g transform="rotate(-28 210 125)"><ellipse cx="210" cy="125" rx="21" ry="21" fill="#ea9e7b" filter="url(#sf)"/><path d="M192 127 Q210 140.75 228 127" stroke="#2a1510" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M228 127 l5 -2" stroke="#2a1510" stroke-width="2.4" stroke-linecap="round"/></g></g><g class="joy"><g transform="rotate(-12 147 157)"><ellipse cx="147" cy="157" rx="23" ry="18" fill="#e6a07e" filter="url(#sf)"/><path d="M128 163 Q147 142.6 166 163" stroke="#2a1510" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g transform="rotate(-28 210 125)"><ellipse cx="210" cy="125" rx="21" ry="21" fill="#ea9e7b" filter="url(#sf)"/><path d="M193 131 Q210 108.2 227 131" stroke="#2a1510" stroke-width="3.4" fill="none" stroke-linecap="round"/></g></g></svg></span></span></span></button>
 <div class="car" id="car" aria-hidden="true"><i class="trail"></i><i class="trail t2"></i><i class="trail t3"></i>
 <img src="img/car.webp" alt=""></div>
 <div class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>
